@@ -1,38 +1,98 @@
-# TCP/IP Protocol Suite Web Server
+# X01 Developing a Simple Webserver
 
-## Aim
-To develop a simple web server to serve HTML pages and display the list of protocols in the TCP/IP Protocol Suite.
+## Date: 27-11-2026
 
-## Technologies Used
-- Python
-- HTML
-- CSS
+## AIM:
+To develop a simple webserver to serve html pages and display the list of protocols in TCP/IP Protocol Suite.
 
-## TCP/IP Layers
+## DESIGN STEPS:
 
-1. Application Layer
-   - HTTP, HTTPS, FTP, SMTP, DNS, DHCP
+### Step 1:
+HTML content creation.
 
-2. Transport Layer
-   - TCP, UDP
+### Step 2:
+Design of webserver workflow.
 
-3. Internet Layer
-   - IP, ICMP, IGMP
+### Step 3:
+Implementation using Python code.
 
-4. Network Access Layer
-   - Ethernet, Wi-Fi, ARP
+### Step 4:
+Import the necessary modules.
 
-## How to Run
+### Step 5:
+Define a custom request handler.
 
-1. Install Python.
-2. Open the project folder in VS Code.
-3. Open the terminal.
-4. Run the command:
+### Step 6:
+Start an HTTP server on a specific port.
 
-   python -m http.server 8000
+### Step 7:
+Run the Python script to serve web pages.
 
-5. Open your browser.
-6. Visit http://localhost:8000
+### Step 8:
+Serve the HTML pages.
 
-## Author
-Computer Science and Engineering Student
+### Step 9:
+Start the server script and check for errors.
+
+### Step 10:
+Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
+
+## PROGRAM:
+
+```python
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+content = """
+<html>
+<head>
+    <title>TCP/IP Protocol Suite</title>
+</head>
+<body>
+    <h2>TCP/IP Protocol Suite</h2>
+    <p><b>Name:</b> Harish K<br>
+    <b>Register Number:</b> 26006759</p>
+    <table border="1">
+        <tr>
+            <th>Layer</th>
+            <th>Protocols</th>
+        </tr>
+        <tr>
+            <td>Application Layer</td>
+            <td>HTTP, HTTPS, FTP, SMTP, DNS, DHCP, Telnet, SNMP</td>
+        </tr>
+        <tr>
+            <td>Transport Layer</td>
+            <td>TCP, UDP</td>
+        </tr>
+        <tr>
+            <td>Internet Layer</td>
+            <td>IP, ICMP, ARP, IGMP</td>
+        </tr>
+        <tr>
+            <td>Network Access Layer</td>
+            <td>Ethernet, Wi-Fi, PPP</td>
+        </tr>
+    </table>
+</body>
+</html>
+"""
+
+class myhandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        print("Request received")
+        self.send_response(200)
+        self.send_header('Content-type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(content.encode())
+
+server_address = ('', 8000)
+httpd = HTTPServer(server_address, myhandler)
+print("My webserver is running...")
+httpd.serve_forever()
+```
+
+## OUTPUT:
+[output.png]
+
+## RESULT:
+The program for implementing simple webserver is executed successfully.
