@@ -92,7 +92,7 @@ httpd.serve_forever()
 ```
 
 ## OUTPUT:
-[output.png]
+<img src="output.png">
 
 ## RESULT:
 The program for implementing simple webserver is executed successfully.
